@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d17">
+  <meta name="description" content="A local-first personal data workspace. Your private details stay in your browser.">
+  <title>DataShadow | Your data, your boundary</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/profile-schema.js" defer></script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="DataShadow home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-word">data<span>shadow</span><small>PERSONAL DATA VAULT</small></span>
+      </a>
+      <div class="sidebar-label">YOUR WORKSPACE</div>
+      <div class="workspace-card">
+        <span class="workspace-icon">◈</span>
+        <span><strong>Private profile</strong><small>Local-first session</small></span>
+        <span class="lock-mark" aria-label="Private">⌑</span>
+      </div>
+      <div class="sidebar-label nav-caption">ARCHITECTURE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>◫</span>Privacy overview</a>
+        <a class="nav-link" href="#profile"><span>⊙</span>Personal profile</a>
+        <a class="nav-link" href="#data-flow"><span>⌁</span>Data flow</a>
+        <a class="nav-link" href="#privacy"><span>◉</span>Privacy boundary</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="vault-card">
+          <div class="vault-card-icon">⌑</div>
+          <strong>Your vault stays here</strong>
+          <p>Personal details are processed in this browser and never sent to the server.</p>
+          <div class="vault-state"><i></i> Browser protected</div>
+        </div>
+        <div class="sidebar-foot"><span class="sidebar-avatar">DS</span><span><strong>DataShadow</strong><small>Zero-trust mode</small></span><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Privacy overview</strong></div>
+        <div class="topbar-right">
+          <span class="connection-pill" id="connectionPill"><i></i><span id="connectionText">Checking server</span></span>
+          <span class="topbar-divider"></span>
+          <span class="secure-label"><span>⌑</span> ZERO-TRUST SESSION</span>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="hero">
+          <div>
+            <div class="eyebrow"><span></span> PERSONAL DATA ARCHITECTURE</div>
+            <h1>Your data. <span>Your boundary.</span></h1>
+            <p class="hero-copy">Sensitive details stay in your browser. Only the minimum needed leaves your device.</p>
+          </div>
+          <div class="hero-badge"><span class="hero-lock">⌑</span><span><strong>Privacy by design</strong><small>Minimize before it moves</small></span><span class="hero-check">✓</span></div>
+        </section>
+
+        <section class="stat-grid" aria-label="Privacy status">
+          <article class="stat-card">
+            <div class="stat-icon blue-icon">⌑</div><div class="stat-label">PRIVATE FIELDS</div>
+            <div class="stat-value" id="privateFieldCount">5 <small>of 5</small></div>
+            <div class="stat-note"><span class="tiny-dot cyan-dot"></span> Stay in this browser</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon violet-icon">⌁</div><div class="stat-label">FIELDS SHARED</div>
+            <div class="stat-value">4 <small>minimized</small></div>
+            <div class="stat-note"><span class="tiny-dot violet-dot"></span> Allowlisted summary only</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon green-icon">✓</div><div class="stat-label">LOCAL PROCESSING</div>
+            <div class="stat-value">100<small>%</small></div>
+            <div class="stat-note"><span class="tiny-dot green-dot"></span> Detection & age band</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon amber-icon">⟳</div><div class="stat-label">OFFLINE READY</div>
+            <div class="stat-value" id="offlineValue">Yes</div>
+            <div class="stat-note"><span class="tiny-dot green-dot"></span> Local results always available</div>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="panel profile-panel" id="profile">
+            <div class="panel-heading">
+              <div><div class="section-kicker">LOCAL PROFILE</div><h2>Personal data input</h2><p>Enter details to see exactly what stays private.</p></div>
+              <span class="local-chip"><i></i> ON DEVICE</span>
+            </div>
+            <form id="profileForm" novalidate>
+              <div class="field-grid">
+                <label class="field"><span>Full name <em>PERSONAL</em></span><div class="input-wrap"><span class="input-icon">♙</span><input id="name" name="name" autocomplete="name" placeholder="e.g. Alex Morgan"></div></label>
+                <label class="field"><span>Email address <em>SENSITIVE</em></span><div class="input-wrap"><span class="input-icon">✉</span><input id="email" name="email" type="email" autocomplete="email" placeholder="alex@example.com"></div></label>
+                <label class="field"><span>Phone number <em>SENSITIVE</em></span><div class="input-wrap"><span class="input-icon">⌕</span><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 000-0000"></div></label>
+                <label class="field"><span>Age <em>SENSITIVE</em></span><div class="input-wrap"><span class="input-icon">◷</span><input id="age" name="age" type="number" min="0" max="120" inputmode="numeric" placeholder="e.g. 29"></div><small class="field-hint">Converted to an age band locally</small></label>
+                <label class="field field-city"><span>City <em>PERSONAL</em></span><div class="input-wrap"><span class="input-icon">⌖</span><input id="city" name="city" autocomplete="address-level2" placeholder="e.g. Portland"></div></label>
+              </div>
+              <div class="form-footer">
+                <span class="form-assurance"><span>⌑</span> Your original details never leave this page.</span>
+                <button class="primary-button" id="processButton" type="submit"><span>Process privately</span><b>→</b></button>
+              </div>
+            </form>
+          </article>
+
+          <article class="panel detection-panel">
+            <div class="panel-heading detection-heading">
+              <div><div class="section-kicker">BROWSER SCAN</div><h2>Sensitive data detection</h2><p>Fields are classified as you type.</p></div>
+              <span class="scan-orb"><i></i></span>
+            </div>
+            <div class="detection-summary"><span class="summary-shield">⌑</span><span><strong id="detectionCount">5 fields protected</strong><small>Classified locally · no upload</small></span><span class="live-tag"><i></i> LIVE</span></div>
+            <div class="field-status-list">
+              <div class="field-status"><span class="status-symbol">♙</span><span class="field-status-name">Name</span><span class="classification personal">Personal</span><span class="local-only">Local only</span><span class="status-lock">⌑</span></div>
+              <div class="field-status"><span class="status-symbol">✉</span><span class="field-status-name">Email</span><span class="classification sensitive">Sensitive</span><span class="local-only">Local only</span><span class="status-lock">⌑</span></div>
+              <div class="field-status"><span class="status-symbol">⌕</span><span class="field-status-name">Phone</span><span class="classification sensitive">Sensitive</span><span class="local-only">Local only</span><span class="status-lock">⌑</span></div>
+              <div class="field-status"><span class="status-symbol">◷</span><span class="field-status-name">Age</span><span class="classification sensitive">Sensitive</span><span class="local-only">Local only</span><span class="status-lock">⌑</span></div>
+              <div class="field-status"><span class="status-symbol">⌖</span><span class="field-status-name">City</span><span class="classification personal">Personal</span><span class="local-only">Local only</span><span class="status-lock">⌑</span></div>
+            </div>
+            <div class="detection-foot"><span class="tiny-dot cyan-dot"></span> <span>Original values are never included in a request.</span></div>
+          </article>
+        </section>
+
+        <section class="panel flow-panel" id="data-flow">
+          <div class="panel-heading flow-heading">
+            <div><div class="section-kicker">ZERO-TRUST PIPELINE</div><h2>How your data moves</h2><p>Every operation runs at the safest possible boundary.</p></div>
+            <span class="flow-encrypted"><span>⌑</span> MINIMIZE BEFORE TRANSMISSION</span>
+          </div>
+          <div class="flow-track">
+            <article class="flow-step local-step">
+              <div class="step-top"><span class="step-number">01</span><span class="step-tag local-tag">YOUR BROWSER</span></div>
+              <div class="step-icon">▤</div><h3>Personal details</h3><p>Name, email, phone, age & city</p>
+              <div class="step-state"><i></i> Never uploaded</div>
+            </article>
+            <span class="flow-arrow"><i></i><b>LOCAL</b></span>
+            <article class="flow-step local-step">
+              <div class="step-top"><span class="step-number">02</span><span class="step-tag local-tag">YOUR BROWSER</span></div>
+              <div class="step-icon">⌘</div><h3>Detect & transform</h3><p>Classify fields · calculate age band</p>
+              <div class="step-state"><i></i> Runs offline</div>
+            </article>
+            <span class="flow-arrow outbound-arrow"><i></i><b>MINIMIZED</b></span>
+            <article class="flow-step server-step">
+              <div class="step-top"><span class="step-number">03</span><span class="step-tag server-tag">EXPRESS SERVER</span></div>
+              <div class="step-icon">◈</div><h3>Aggregate summary</h3><p>Only 4 approved values received</p>
+              <div class="step-state"><i></i> No raw profile data</div>
+            </article>
+          </div>
+          <div class="flow-legend"><span><i class="legend-local"></i> Stays on device</span><span><i class="legend-server"></i> Minimized and sent</span><span class="payload-count">5 private fields <b>→</b> 4 safe values</span></div>
+        </section>
+
+        <section class="insight-grid">
+          <article class="panel age-panel">
+            <div class="panel-heading">
+              <div><div class="section-kicker">ON-DEVICE TRANSFORM</div><h2>Age band calculation</h2><p>Your exact age is used only in this browser.</p></div><span class="transform-icon">◷</span>
+            </div>
+            <div class="age-result">
+              <div class="age-ring"><span id="ageBandValue">—</span><small>AGE BAND</small></div>
+              <div class="age-explanation"><span class="local-chip"><i></i> LOCAL ONLY</span><p id="ageExplanation">Add an age to calculate a broad category. Your exact age is discarded before any network request.</p></div>
+            </div>
+          </article>
+          <article class="panel payload-panel">
+            <div class="panel-heading">
+              <div><div class="section-kicker">MINIMIZED JSON</div><h2>What the server receives</h2><p>Preview contains no direct identifiers.</p></div>
+              <span class="json-badge">{ }</span>
+            </div>
+            <pre class="payload-preview" id="payloadPreview" aria-live="polite"><code>{
+  "ageBand": "unknown",
+  "hasEmail": false,
+  "hasPhone": false,
+  "profileCompleteness": 0
+}</code></pre>
+            <div class="payload-foot"><span class="tiny-dot green-dot"></span> Allowlist enforced in browser and server</div>
+          </article>
+        </section>
+
+        <section class="privacy-banner" id="privacy">
+          <div class="banner-icon">⌑</div>
+          <div class="banner-copy"><strong>Privacy boundary is active</strong><span>Name, email, phone, exact age and city stay on your device. Only ageBand, hasEmail, hasPhone and profileCompleteness can reach Express.</span></div>
+          <div class="banner-proof"><span class="proof-check">✓</span><span><strong>Zero raw data</strong><small>Verified payload allowlist</small></span></div>
+        </section>
+        <footer class="page-footer"><span>DataShadow <i>·</i> Personal Data Architecture</span><span><i class="footer-dot"></i> Your data stays yours</span></footer>
+      </div>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
